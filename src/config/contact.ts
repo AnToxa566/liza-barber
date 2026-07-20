@@ -1,3 +1,3 @@
-export const PHONE = "+359 87 73 77 255";
-export const COORDINATES = "43.2207° N · 27.9365° E";
-export const MAP_URL = "https://maps.app.goo.gl/YvdpkvJ8agSniQus6";
+export const PHONE = "+359 877 377 444";
+export const COORDINATES = "43°11'56.4\"N 27°54'57.8\"E";
+export const MAP_URL = "https://maps.app.goo.gl/hyb2NvPjt6MFwLvS8";

@@ -21,7 +21,7 @@ export const SERVICES_DATA = [
       { price: 25, duration: 60,  altegio_id: 12030452, thumbnail: '/images/services/bald_complex.png' },
       { price: 30, duration: 90,  altegio_id: 12030453, thumbnail: '/images/services/royal_complex.jpg' },
       { price: 40, duration: 120, altegio_id: 12030454, thumbnail: '/images/services/haircut_camouflage_and_beard_shaping.jpg' },
-      { price: 45, duration: 120, altegio_id: 12030457, thumbnail: '/images/services/spa_complex.png' },
+      { price: 50, duration: 120, altegio_id: 12030457, thumbnail: '/images/services/spa_complex.png' },
     ],
   },
   { // Add-ons

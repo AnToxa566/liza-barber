@@ -254,7 +254,7 @@
       },
       {
         "q": "Where are you located and how to get there?",
-        "a": "ul. Dimitar Ikonomov 36, Levski district, Varna. Five minutes walk from Yavor bus stop."
+        "a": "22 Khan Omurtag St., Central district, Varna. Five minutes walk from ZHP. Gara stop."
       },
       {
         "q": "Do you work with children?",
@@ -281,9 +281,9 @@
   "contact": {
     "kicker": "Find me",
     "title": "Drop in.",
-    "street": "ul. Dimitar Ikonomov I 36",
+    "street": "22 Khan Omurtag St.",
     "city": "Varna",
-    "postalCode": "9010",
+    "postalCode": "9002",
     "country": "Bulgaria",
     "address": "{street}, {postalCode} {city}, {country}",
     "hours": [
