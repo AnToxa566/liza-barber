@@ -61,7 +61,7 @@
             "desc": "Precise haircut combined with camouflaging grey or thinning hair using specialist techniques and products. Includes consultation, wash, cut, camouflage and styling."
           },
           {
-            "name": "Kid's Haircut (8–12 y.o.)",
+            "name": "Kid's Haircut (8+ y.o.)",
             "desc": "Consultation, wash, precise haircut, blow-dry and styling. A calm and comfortable experience tailored to your child's age."
           }
         ]
@@ -258,7 +258,7 @@
       },
       {
         "q": "Do you work with children?",
-        "a": "Yes — kids 8 and up. The kids cut is 15€. We keep it calm, no rush, no fuss. Tablets and snacks welcome."
+        "a": "Yes — kids 8 and up. The kids cut is 20€. We keep it calm, no rush, no fuss. Tablets and snacks welcome. Please note your child's age in the booking comment."
       },
       {
         "q": "What languages do you speak?",
