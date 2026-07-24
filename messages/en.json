@@ -70,10 +70,6 @@
         "title": "Beard",
         "items": [
           {
-            "name": "Express Beard Refresh",
-            "desc": "Quick beard trim, shaping and moisturizing for a clean, well-groomed look."
-          },
-          {
             "name": "Royal Beard Shaping",
             "desc": "Premium beard shaping with attention to detail. Includes face patches, hot towels, eye mask and waxing."
           },
@@ -91,10 +87,6 @@
         "title": "Combos",
         "items": [
           {
-            "name": "Express Complex",
-            "desc": "Haircut and beard shaping combined — perfect for the busy man who wants a fresh, groomed look."
-          },
-          {
             "name": "Bald Complex",
             "desc": "Professional beard shaping combined with a classic head shave. Includes skin care and high-quality products."
           },
@@ -109,39 +101,6 @@
           {
             "name": "SPA Complex",
             "desc": "Luxury package with haircut, beard shaping, facial care and relaxing treatments for full comfort and style."
-          }
-        ]
-      },
-      {
-        "title": "Add-ons",
-        "items": [
-          {
-            "name": "Facial Therapy",
-            "desc": "Add-on. Professional facial care with hydrating and nourishing treatments."
-          },
-          {
-            "name": "Patches",
-            "desc": "Included in: Haircut, Beard Shaping, Complex."
-          },
-          {
-            "name": "Ear & Nose Waxing",
-            "desc": "Included in: Haircut, Beard Shaping, Complex. Add-on. Removal of unwanted hair from nose and ears for a clean, groomed look."
-          },
-          {
-            "name": "Eyebrow Shaping",
-            "desc": "Included in: Haircut, Beard Shaping, Complex. Add-on. Precise eyebrow shaping for a neat, balanced look."
-          },
-          {
-            "name": "Head Camouflage",
-            "desc": "Add-on. Concealing thinning hair and uneven areas for a natural, well-kept appearance."
-          },
-          {
-            "name": "Beard SPA & Face Care",
-            "desc": "Add-on. Luxury nourishing and relaxing treatments for beard and facial skin."
-          },
-          {
-            "name": "Beard Camouflage",
-            "desc": "Add-on. Concealing grey hairs and uneven patches for a fresh, well-groomed look."
           }
         ]
       }
