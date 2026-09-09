@@ -1,6 +1,8 @@
 import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server';
 import { NextIntlClientProvider } from 'next-intl';
+import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
+import { Oswald, Inter } from 'next/font/google';
 import Script from 'next/script';
 
 import { routing } from '@/i18n/routing';
@@ -9,10 +11,27 @@ import { SpeedInsights } from '@vercel/speed-insights/next';
 
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
+import BookingFab from '@/components/ui/BookingFab';
 
 import { PHONE } from '@/config/contact';
 import { SITE_URL } from '@/config/site';
 import { DEFAULT_LOCALE } from '@/config/locales';
+
+import '../globals.css';
+
+const oswald = Oswald({
+  weight: '700',
+  subsets: ['latin'],
+  variable: '--font-oswald',
+  display: 'swap',
+});
+
+const inter = Inter({
+  subsets: ['latin'],
+  variable: '--font-inter',
+  weight: ['400', '500', '600', '700'],
+  display: 'swap',
+});
 
 const OG_LOCALE: Record<string, string> = {
   bg: 'bg_BG',
@@ -20,6 +39,10 @@ const OG_LOCALE: Record<string, string> = {
   ru: 'ru_RU',
   uk: 'uk_UA',
 };
+
+// Prerender the four supported locales at build time and 404 anything else,
+// so every route can be statically generated.
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -36,6 +59,7 @@ export async function generateMetadata({
   return {
     title: t('title'),
     description: t('description'),
+    metadataBase: new URL(SITE_URL),
     alternates: {
       canonical: `/${locale}`,
       languages: {
@@ -78,6 +102,11 @@ export default async function LocaleLayout({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
+
+  if (!routing.locales.includes(locale as (typeof routing.locales)[number])) {
+    notFound();
+  }
+
   setRequestLocale(locale);
 
   const tContact = await getTranslations({ locale, namespace: 'contact' });
@@ -114,30 +143,35 @@ export default async function LocaleLayout({
   const messages = await getMessages();
 
   return (
-    <NextIntlClientProvider messages={messages}>
-      <Header />
-      <main>{children}</main>
-      <Footer />
+    <html lang={locale} className={`${oswald.variable} ${inter.variable}`}>
+      <body>
+        <NextIntlClientProvider messages={messages}>
+          <Header />
+          <main>{children}</main>
+          <Footer />
+          <BookingFab />
 
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(LOCAL_BUSINESS_LD) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(PERSON_LD) }}
-      />
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(LOCAL_BUSINESS_LD) }}
+          />
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(PERSON_LD) }}
+          />
 
-      <Analytics />
-      <SpeedInsights />
+          <Analytics />
+          <SpeedInsights />
 
-      <Script id="clarity-analytics" strategy="afterInteractive">{`
-        (function(c,l,a,r,i,t,y){
-          c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-          t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-          y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-        })(window, document, "clarity", "script", "xcxmt7ekky");
-      `}</Script>
-    </NextIntlClientProvider>
+          <Script id="clarity-analytics" strategy="afterInteractive">{`
+            (function(c,l,a,r,i,t,y){
+              c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+              t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+              y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+            })(window, document, "clarity", "script", "xcxmt7ekky");
+          `}</Script>
+        </NextIntlClientProvider>
+      </body>
+    </html>
   );
 }
