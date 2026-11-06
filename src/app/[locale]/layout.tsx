@@ -136,7 +136,7 @@ export default async function LocaleLayout({
       addressLocality: tContact('city'),
       addressCountry: tContact('country'),
     },
-    openingHours: ['Su 10:00-19:00', 'Mo 10:00-20:00', 'Tu 10:00-20:00', 'We 10:00-20:00', 'Th 10:00-20:00'],
+    openingHours: ['Tu 10:00-20:00', 'We 10:00-20:00', 'Th 10:00-20:00', 'Fr 10:00-20:00', 'Sa 10:00-20:00'],
     priceRange: '€10–€45',
   };
 

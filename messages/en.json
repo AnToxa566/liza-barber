@@ -12,7 +12,7 @@
     "headlineB": "in Varna.",
     "lead": "Haircuts, beard styling and styling for men and kids. Walk-in friendly when there's a slot — but online booking is faster.",
     "address": "{street}, {city}",
-    "hours": "Sun–Thu · 10:00–20:00",
+    "hours": "Tue–Sat · 10:00–20:00",
     "cta1": "Book appointment",
     "cta2": "Find on map"
   },
@@ -247,16 +247,12 @@
     "address": "{street}, {postalCode} {city}, {country}",
     "hours": [
       {
-        "d": "Mon–Thu",
+        "d": "Tue–Sat",
         "h": "10:00–20:00"
       },
       {
-        "d": "Fri–Sat",
+        "d": "Sun–Mon",
         "h": "Day off"
-      },
-      {
-        "d": "Sun",
-        "h": "10:00–19:00"
       }
     ],
     "bookBtn": "Book appointment",
