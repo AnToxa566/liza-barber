@@ -3,10 +3,15 @@
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { RiArrowDownSLine } from 'react-icons/ri';
+import { SERVICE_VALUES } from '@/lib/serviceValues';
 
 export function FAQ() {
   const t = useTranslations('faq');
-  const items = t.raw('items') as Array<{ q: string; a: string }>;
+  // t.raw() skips interpolation, so each string goes through t() to fill in prices and durations
+  const items = (t.raw('items') as unknown[]).map((_, i) => ({
+    q: t(`items.${i}.q`),
+    a: t(`items.${i}.a`, SERVICE_VALUES),
+  }));
   const [openIndex, setOpenIndex] = useState(0);
 
   function toggle(i: number) {

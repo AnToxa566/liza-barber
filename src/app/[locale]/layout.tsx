@@ -16,6 +16,7 @@ import BookingFab from '@/components/ui/BookingFab';
 import { PHONE } from '@/config/contact';
 import { SITE_URL } from '@/config/site';
 import { DEFAULT_LOCALE } from '@/config/locales';
+import { MAX_PRICE, MIN_PRICE, SERVICE_VALUES } from '@/lib/serviceValues';
 
 import '../globals.css';
 
@@ -56,9 +57,11 @@ export async function generateMetadata({
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'meta' });
 
+  const description = t('description', SERVICE_VALUES);
+
   return {
     title: t('title'),
-    description: t('description'),
+    description,
     metadataBase: new URL(SITE_URL),
     alternates: {
       canonical: `/${locale}`,
@@ -72,14 +75,14 @@ export async function generateMetadata({
       url: `${SITE_URL}/${locale}`,
       siteName: 'Eliza Barber',
       title: t('title'),
-      description: t('description'),
+      description,
       images: [{ url: `${SITE_URL}/images/hero.jpg` }],
       locale: OG_LOCALE[locale] ?? locale,
     },
     twitter: {
       card: 'summary_large_image',
       title: t('title'),
-      description: t('description'),
+      description,
       images: [`${SITE_URL}/images/hero.jpg`],
     },
     robots: {
@@ -137,7 +140,7 @@ export default async function LocaleLayout({
       addressCountry: tContact('country'),
     },
     openingHours: ['Tu 10:00-20:00', 'We 10:00-20:00', 'Th 10:00-20:00', 'Fr 10:00-20:00', 'Sa 10:00-20:00'],
-    priceRange: '€10–€45',
+    priceRange: `€${MIN_PRICE}–€${MAX_PRICE}`,
   };
 
   const messages = await getMessages();
